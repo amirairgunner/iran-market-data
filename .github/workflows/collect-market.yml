@@ -7,11 +7,11 @@ on:
       - "collect_market.py"
       - ".github/workflows/collect-market.yml"
   schedule:
-    # Tehran market hours (UTC+3:30): approximately 09:02–12:27,
+    # Tehran market hours (UTC+3:30): approximately 09:02–12:35,
     # Saturday through Wednesday. Shifted 2 minutes to avoid busy cron boundaries.
     - cron: "32,37,42,47,52,57 5 * * 0-3,6"
     - cron: "2,7,12,17,22,27,32,37,42,47,52,57 6-8 * * 0-3,6"
-    - cron: "2 9 * * 0-3,6"
+    - cron: "5 9 * * 0-3,6"
 
 permissions:
   contents: write
