@@ -1,0 +1,37 @@
+name: Collect symbol master list
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  collect-symbols:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependency
+        run: python -m pip install --disable-pip-version-check requests
+
+      - name: Download all market-watch instruments
+        run: python collect_symbols.py
+
+      - name: Upload symbol list and report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: symbol-master-list-test
+          path: |
+            symbols.json
+            symbols_test_report.json
+          if-no-files-found: ignore
+          retention-days: 7
