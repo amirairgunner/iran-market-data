@@ -96,3 +96,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+# Trigger initial GitHub Actions validation after adding the workflow.
