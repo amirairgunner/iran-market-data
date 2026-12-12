@@ -6,15 +6,6 @@ on:
     paths:
       - "collect_market.py"
       - ".github/workflows/collect-market.yml"
-  schedule:
-    # Tehran local time: every 3 minutes from 09:00 through 12:33,
-    # plus a final collection at 12:35, Saturday through Wednesday.
-    - cron: "*/3 9-11 * * 0-3,6"
-      timezone: "Asia/Tehran"
-    - cron: "0-33/3 12 * * 0-3,6"
-      timezone: "Asia/Tehran"
-    - cron: "35 12 * * 0-3,6"
-      timezone: "Asia/Tehran"
 
 permissions:
   contents: write
